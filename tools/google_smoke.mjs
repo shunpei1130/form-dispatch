@@ -5,7 +5,7 @@ if (process.env.VERCEL_ENV !== 'preview' || process.env.VERCEL_GIT_COMMIT_REF !=
 }
 const key=process.env.GOOGLE_API_KEY;
 const model=process.env.GOOGLE_DECISION_MODEL ?? '';
-if (!key || !/^[A-Za-z0-9_-]{1,90}$/.test(model)) {
+if (!key || !/^[A-Za-z0-9_.-]{1,90}$/.test(model)) {
   console.log('GOOGLE_SMOKE '+JSON.stringify({configured_key:Boolean(key),configured_model:Boolean(model),passed:false}));
   process.exit(0);
 }
