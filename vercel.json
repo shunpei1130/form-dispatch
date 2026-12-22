@@ -4,6 +4,5 @@
     "api/run.py": {
       "maxDuration": 30
     }
-  },
-  "buildCommand": "node tools/google_smoke.mjs"
+  }
 }
