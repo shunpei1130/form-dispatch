@@ -20,6 +20,6 @@ test_ui (test_dispatch.HTTP.test_ui) ... ok
 test_validation (test_dispatch.HTTP.test_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.945s
+Ran 20 tests in 0.949s
 
 OK

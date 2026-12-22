@@ -81,7 +81,12 @@ class HTTP(unittest.TestCase):
         with urllib.request.urlopen(self.u) as f:
             self.assertIn(b'Form Dispatch',f.read())
     def test_deployed_fail_closed(self):
-        with patch.dict(os.environ,{'VERCEL':'1','APP_ACCESS_TOKEN':''}): self.assertEqual(self.call({'action':'template'})[0],401)
+        with patch.dict(os.environ,{'VERCEL':'1','APP_ACCESS_TOKEN':''}):
+            self.assertEqual(self.call({'action':'template'})[0],200)
+            self.assertEqual(self.call({'action':'run','ai':1})[0],401)
+            external=workbook(HEADERS,[['https://real-company.invalid',PURPOSE]])
+            self.assertEqual(self.call({'action':'run','file':base64.b64encode(external).decode()})[0],422)
+            self.assertEqual(self.call({'action':'run','file':base64.b64encode(template()).decode()})[0],200)
     def test_auth_and_csrf(self):
         with patch.dict(os.environ,{'APP_ACCESS_TOKEN':'Z'*25}):
             self.assertEqual(self.call({'action':'template'})[0],401)

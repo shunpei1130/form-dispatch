@@ -12,9 +12,9 @@ python -m api.run
 PCのブラウザで http://127.0.0.1:8080 を開き、サンプルExcelを取得して再アップロードします。標準の処理ではGoogle APIを利用しません。100件のサンプルを同梱しています。
 
 ## Vercel
-- shunpei1130の新規Private GitHubリポジトリへ格納し、同じ個人アカウントのVercelにプロジェクトをImport。
+- GitHubにソースを保存し、同じ個人アカウントのVercelにプロジェクトをImport。公開リポジトリにはサンプルとコードのみを置く。Framework Preset は Other。
 - まず認証付きPreview。既存のプロジェクト、公開ドメイン、有料プランには触れない。
-- Previewに `APP_ACCESS_TOKEN`（24文字以上のランダムな別トークン）をSensitive環境変数として登録。キーを設定しないクラウドAPIは拒否します。アプリ画面の実行キー欄に入れるのはこのアクセス用トークンで、Google APIキーではありません。
+- Previewに `APP_ACCESS_TOKEN`（24文字以上のランダムな別トークン）をSensitive環境変数として登録。トークン未設定のクラウド版はサンプル専用で、Google判定と外部URLを拒否します。アプリ画面の実行キー欄に入れるのはこのアクセス用トークンで、Google APIキーではありません。
 - Googleを試すときだけ `GOOGLE_API_KEY`（Sensitive）と `GOOGLE_DECISION_MODEL`（Google AI Studioで使えるモデルID、models/を除く）をPreviewに設定して再デプロイ。試験の枠は初期値0。現在の実装では架空フォームの固定された欄名と項目コードに対して、実行1回につき最大1回だけ呼び出します。GoogleへExcel、URL、宛先、本文は送りません。日次の共有上限は別途必要で、ここで保証していません。
 
 ## 100件の固定応答テスト

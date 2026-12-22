@@ -1,7 +1,7 @@
 from http.server import BaseHTTPRequestHandler
 import base64, json, os, secrets
 from pathlib import Path
-from dispatch import (MAX_BYTES, MAX_AI, template, read_xlsx, evaluate, google_map, result_excel, compare)
+from dispatch import (MAX_BYTES, MAX_AI, CATALOG, PURPOSE, clean_host, template, read_xlsx, evaluate, google_map, result_excel, compare)
 
 ROOT=Path(__file__).resolve().parents[1]
 class handler(BaseHTTPRequestHandler):
@@ -27,7 +27,6 @@ class handler(BaseHTTPRequestHandler):
             self.write(200,{'mode':'simulation','real_sends_enabled':False})
         else: self.write(404,{'error':'Not found'})
     def do_POST(self):
-        if not self.authorized(): return self.write(401,{'error':'検証版のアクセストークンが必要です。'})
         if self.headers.get('X-Dispatch-Request')!='1' or self.headers.get_content_type()!='application/json':
             return self.write(415,{'error':'形式が異なります。'})
         try:
@@ -36,6 +35,10 @@ class handler(BaseHTTPRequestHandler):
             body=json.loads(self.rfile.read(n))
             if not isinstance(body,dict): raise ValueError('入力形式が不正です。')
             action=body.get('action')
+            authorized=self.authorized()
+            demo_only=bool(os.getenv('VERCEL')) and not os.getenv('APP_ACCESS_TOKEN')
+            if not authorized and not demo_only:
+                return self.write(401,{'error':'検証版のアクセストークンが必要です。'})
             if action=='template':
                 return self.write(200,template(),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','sample.xlsx')
             if action=='compare': return self.write(200,compare())
@@ -43,10 +46,15 @@ class handler(BaseHTTPRequestHandler):
             n=body.get('limit',100); ai=body.get('ai',0)
             if type(n) is not int or not 1<=n<=2000 or type(ai) is not int or not 0<=ai<=MAX_AI:
                 raise ValueError('件数上限またはAI枠を確認してください。')
+            if ai and not authorized:
+                return self.write(401,{'error':'Google判定には検証版のアクセストークンが必要です。'})
             if ai and not (os.getenv('GOOGLE_API_KEY') and os.getenv('GOOGLE_DECISION_MODEL')):
                 return self.write(422,{'error':'Googleのキーとモデルを環境変数に設定してください。'})
             data=base64.b64decode(body.get('file',''),validate=True)
-            r=evaluate(read_xlsx(data),limit=n,decisions=ai,mapping_fn=google_map if ai else None)
+            rows=read_xlsx(data)
+            if demo_only and any(clean_host(url) not in CATALOG or purpose!=PURPOSE for _,url,purpose in rows):
+                return self.write(422,{'error':'保護付き検証版では架空窓口のサンプルのみ使用できます。'})
+            r=evaluate(rows,limit=n,decisions=ai,mapping_fn=google_map if ai else None)
             r['xlsx']=base64.b64encode(result_excel(r)).decode()
             return self.write(200,r)
         except (ValueError,TypeError) as e:
