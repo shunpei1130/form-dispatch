@@ -1,12 +1,12 @@
 // One request, only when explicitly invoked on the google-pilot Preview build.
-if (process.env.VERCEL_ENV !== 'preview' || process.env.VERCEL_GIT_COMMIT_REF !== 'google-pilot') {
+if (process.env.VERCEL_ENV !== 'preview' || process.env.VERCEL_GIT_COMMIT_REF !== 'google-pilot' || process.env.VERCEL_GIT_COMMIT_MESSAGE !== '[pilot] Run one Gemini check') {
   console.log('GOOGLE_SMOKE skipped_wrong_environment');
   process.exit(0);
 }
 const key=process.env.GOOGLE_API_KEY;
 const model=process.env.GOOGLE_DECISION_MODEL ?? '';
 if (!key || !/^[A-Za-z0-9_-]{1,90}$/.test(model)) {
-  console.log('GOOGLE_SMOKE missing_key_or_model');
+  console.log('GOOGLE_SMOKE '+JSON.stringify({configured_key:Boolean(key),configured_model:Boolean(model),passed:false}));
   process.exit(0);
 }
 const expected={'お問い合わせ概要':'subject','ご相談の詳細':'message'};
