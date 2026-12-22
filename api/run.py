@@ -23,8 +23,8 @@ class handler(BaseHTTPRequestHandler):
         p=self.path.split('?')[0]
         if p=='/':
             self.write(200,(ROOT/'public/index.html').read_bytes(),'text/html; charset=utf-8')
-        elif p=='/health':
-            self.write(200,{'mode':'simulation','real_sends_enabled':False})
+        elif p in ('/health','/api/run'):
+            self.write(200,{'mode':'simulation','real_sends_enabled':False,'fixture_comparison':compare()})
         else: self.write(404,{'error':'Not found'})
     def do_POST(self):
         if self.headers.get('X-Dispatch-Request')!='1' or self.headers.get_content_type()!='application/json':

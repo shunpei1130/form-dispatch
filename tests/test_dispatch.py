@@ -80,6 +80,8 @@ class HTTP(unittest.TestCase):
     def test_ui(self):
         with urllib.request.urlopen(self.u) as f:
             self.assertIn(b'Form Dispatch',f.read())
+        with urllib.request.urlopen(self.u+'/api/run') as f:
+            probe=json.load(f);self.assertFalse(probe['real_sends_enabled']);self.assertEqual(probe['fixture_comparison']['mixed']['ai_calls'],1)
     def test_deployed_fail_closed(self):
         with patch.dict(os.environ,{'VERCEL':'1','APP_ACCESS_TOKEN':''}):
             self.assertEqual(self.call({'action':'template'})[0],200)
