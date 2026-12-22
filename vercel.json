@@ -1,1 +1,26 @@
-{"outputDirectory":"public","functions":{"api/run.py":{"maxDuration":30}}}
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/run.py": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/workspace",
+      "destination": "/workspace.html"
+    }
+  ],
+  "buildCommand": "python3 -m pip install --quiet --disable-pip-version-check --target /tmp/fd_smoke -r requirements.txt && PYTHONPATH=/tmp/fd_smoke:. python3 production_smoke.py",
+  "headers": [
+    {
+      "source": "/workspace",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
