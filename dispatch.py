@@ -70,7 +70,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def google_map(labels):
     key=os.getenv('GOOGLE_API_KEY')
     model=os.getenv('GOOGLE_DECISION_MODEL','')
-    if not key or not re.fullmatch(r'[A-Za-z0-9_-]{1,90}',model): return None
+    if not key or not re.fullmatch(r'[A-Za-z0-9_.-]{1,90}',model): return None
     # Only fixed mock schema labels/codes; never a workbook URL, message, recipient or profile.
     payload={'contents':[{'parts':[{'text':json.dumps({'task':'Return a JSON object mapping every label to a unique field code. Use null when unsure. Do not invent keys.','labels':labels,'allowed_codes':FIELDS},ensure_ascii=False)}]}],'generationConfig':{'temperature':0,'maxOutputTokens':256,'responseMimeType':'application/json'}}
     req=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
