@@ -10,5 +10,6 @@
       "source": "/workspace",
       "destination": "/workspace.html"
     }
-  ]
+  ],
+  "buildCommand": "python3 -m pip install --quiet --disable-pip-version-check --target /tmp/fd_smoke -r requirements.txt && PYTHONPATH=/tmp/fd_smoke:. python3 workspace_smoke.py"
 }
