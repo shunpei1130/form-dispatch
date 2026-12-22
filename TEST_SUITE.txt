@@ -24,6 +24,7 @@ test_ui (test_dispatch.HTTP.test_ui) ... ok
 test_validation (test_dispatch.HTTP.test_validation) ... ok
 test_auth_environments (test_workspace.Work.test_auth_environments) ... ok
 test_concurrent_once_and_restart (test_workspace.Work.test_concurrent_once_and_restart) ... ok
+test_demo_preserves_profile (test_workspace.Work.test_demo_preserves_profile) ... ok
 test_expiry_and_revocation (test_workspace.Work.test_expiry_and_revocation) ... ok
 test_hard_daily_quota (test_workspace.Work.test_hard_daily_quota) ... ok
 test_http_end_to_end (test_workspace.Work.test_http_end_to_end) ... ok
@@ -36,6 +37,6 @@ test_profile_snapshot (test_workspace.Work.test_profile_snapshot) ... ok
 test_tenant_isolation (test_workspace.Work.test_tenant_isolation) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 1.666s
+Ran 37 tests in 1.785s
 
 OK

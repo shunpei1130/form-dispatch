@@ -5,7 +5,7 @@ body{margin:auto;max-width:1030px;padding:32px 19px;background:#eff3f8;color:#18
 <main>
 <header><small style="color:#b9dbf6">FORM DISPATCH · OPERATIONS</small><h1>ワークスペース</h1><p>送信元登録 → 許可台帳 → Excel取込・承認 → 実行履歴</p><p><b id="modeBanner">検証運用：実在企業へのアクセス・送信は無効</b>　<a href="/">比較ラボへ</a></p></header>
 <p id="notice" class="notice" role="status" aria-live="polite">操作結果をここに表示します。</p>
-<section><label>ワークスペースキー（ローカル試験は不要）<input type="password" id="token" autocomplete="off"></label><button id="reload">履歴を読み込む</button></section>
+<section><label>ワークスペースキー（ローカル試験は不要）<input type="password" id="token" autocomplete="off"></label><button id="reload">履歴を読み込む</button> <button id="demo">サンプル3件で試す</button></section>
 <section><details open><summary>1. 送信元と文面</summary><div class="grid"><label>会社名<input id="company"></label><label>担当者名<input id="name"></label><label>メール<input id="email" type="email"></label><label>件名<input id="subject"></label></div><label>本文<textarea id="message" rows="4"></textarea></label><button id="profile">保存</button></details></section>
 <section><details><summary>2. 許可済み窓口</summary><div class="grid"><label>HTTPS窓口URL<input id="url"></label><label>企業ID（同じ企業は同じID）<input id="org"></label><label>目的<input id="purpose" value="資料請求"></label><label>許可根拠<input id="evidence"></label><label>有効期限（UTC）<input id="expires" type="date"></label></div><label>状態<select id="enabled"><option value="1">有効</option><option value="0">停止</option></select></label><button id="permit">登録・更新</button> <button id="seed">架空窓口を登録（ローカルのみ）</button><pre id="permits"></pre></details></section>
 <section><h2>3. Excelを取り込む</h2><p>列：URL、目的。保存版は最大250件。登録した文面は取込時点の内容を固定します。</p><input type="file" accept=".xlsx" id="file"><label id="liveChoice" hidden>実行モード<select id="mode"><option value="simulation">模擬</option><option value="live">許可済み公式APIのみ実送信</option></select></label><button id="create">キャンペーンを作成</button></section>
@@ -15,7 +15,7 @@ body{margin:auto;max-width:1030px;padding:32px 19px;background:#eff3f8;color:#18
 'use strict';
 const $=i=>document.getElementById(i);
 let selectedMode='', reviewed='';
-const ids=['reload','profile','permit','seed','create','approve','report','run'];
+const ids=['reload','demo','profile','permit','seed','create','approve','report','run'];
 async function api(action,more={}){const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json','X-Dispatch-Request':'1','X-App-Token':$('token').value},body:JSON.stringify({action,...more})});const o=await r.json().catch(()=>({}));if(!r.ok)throw Error(o.error||'実行できませんでした。');return o;}
 function set(id,cb){$(id).onclick=async()=>{ids.forEach(k=>$(k).disabled=true);$('notice').textContent='処理しています…';try{$('notice').textContent=(await cb())||'完了しました。';}catch(e){$('notice').textContent=e.message;}finally{ids.forEach(k=>$(k).disabled=false);}};}
 const values=ks=>Object.fromEntries(ks.map(k=>[k,$(k).value]));
@@ -24,6 +24,7 @@ function show(r){reviewed=r.campaign;selectedMode=r.mode||selectedMode;$('liveCo
 $('rows').replaceChildren(...r.rows.map(x=>{const tr=document.createElement('tr');for(const k of ['row','url','status','reason','receipt']){const td=document.createElement('td');td.textContent=x[k];tr.append(td);}return tr;}));$('export').hidden=!r.xlsx;if(r.xlsx)$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.xlsx),c=>c.charCodeAt(0))]));a.download='FormDispatch_Workspace_結果.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};}
 function current(){const c=$('campaign').value;if(!c)throw Error('キャンペーンを選択してください。');return c;}
 set('reload',()=>reload());
+set('demo',async()=>{const r=await api('ws_demo');await reload(r.campaign);show(await api('ws_report',{campaign:r.campaign}));return '架空のキャンペーンを作成しました。内容を確認して承認してください。';});
 set('profile',async()=>{await api('ws_profile',values(['company','name','email','subject','message']));return '文面を保存しました。';});
 set('permit',async()=>{await api('ws_permit',{...values(['url','org','purpose','evidence','expires']),enabled:$('enabled').value==='1'});return reload($('campaign').value);});
 set('seed',async()=>{await api('ws_seed');return reload($('campaign').value);});

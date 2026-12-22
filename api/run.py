@@ -49,6 +49,7 @@ class handler(BaseHTTPRequestHandler):
                 if action=='ws_seed':
                     if os.getenv('VERCEL'):return self.write(409,{'error':'ローカル検証のみ使えます。'})
                     return self.write(200,ws.seed(tenant))
+                if action=='ws_demo':return self.write(200,ws.create_demo(tenant))
                 if action=='ws_create':
                     rows=read_xlsx(base64.b64decode(body.get('file',''),validate=True))
                     return self.write(200,ws.create_campaign(tenant,rows,mode=body.get('mode','simulation')))

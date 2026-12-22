@@ -242,3 +242,16 @@ def execute(tenant,i,ai=False,mapper=google_map,limit=250):
                 sql(c,'INSERT INTO fd_result VALUES (?,?,?,?,?,?) ON CONFLICT(tenant,campaign,run_row) DO UPDATE SET state=excluded.state,reason=excluded.reason,updated=excluded.updated',(tenant,i,x['row'],x['status'],x['reason'],now()))
     canonical=campaign_result(tenant,i)['rows']
     return {'campaign':i,'rows':canonical,'new_attempts':used,'real_sends':0,'decision':decision or 'not_needed'}
+
+def create_demo(tenant):
+    """Create one sample batch without overwriting a customer's saved profile."""
+    batch=uuid.uuid4().hex
+    rows=[]
+    profile={'company':'架空株式会社','name':'検証担当','email':'demo@example.test','subject':'資料請求（模擬）','message':'これは実在企業に送信されない試験用の文面です。'}
+    with db(True) as c:
+        for offset,num in enumerate((1,56,91),start=2):
+            host=f'org{num:03}.example.test';org=f'org{num:03}'
+            sql(c,'INSERT INTO fd_permits VALUES (?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',(tenant,host,org,PURPOSE,'架空試験専用','2099-12-31',1))
+            rows.append((offset,'https://'+host,PURPOSE))
+        sql(c,'INSERT INTO fd_campaign(tenant,id,created,payload,input_rows,mode) VALUES (?,?,?,?,?,?)',(tenant,batch,now(),json.dumps(profile,ensure_ascii=False),json.dumps(rows,ensure_ascii=False),'simulation'))
+    return {'campaign':batch}

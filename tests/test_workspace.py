@@ -79,6 +79,11 @@ class Work(unittest.TestCase):
         with patch.dict(os.environ,{'VERCEL':'1','FD_WORKSPACES_JSON':''}):
             self.assertIsNone(tenant_for(''))
             with self.assertRaises(RuntimeError):overview('alpha')
+    def test_demo_preserves_profile(self):
+        a=create_demo('alpha')['campaign']; self.assertEqual(len(campaign_result('alpha',a)['rows']),3)
+        self.assertFalse(campaign_result('alpha',a)['approved'])
+        b=create_campaign('alpha',fixture(1))['campaign']
+        self.assertEqual(pending_campaign('alpha',b)[0]['message'],P['message'])
     def test_http_end_to_end(self):
         with ThreadingHTTPServer(('127.0.0.1',0),handler) as s:
             t=threading.Thread(target=s.serve_forever,daemon=True);t.start();self.addCleanup(t.join)
