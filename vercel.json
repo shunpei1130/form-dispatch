@@ -1,1 +1,9 @@
-{"outputDirectory":"public","functions":{"api/run.py":{"maxDuration":30}}}
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/run.py": {
+      "maxDuration": 30
+    }
+  },
+  "buildCommand": "node tools/google_smoke.mjs"
+}
