@@ -13,6 +13,7 @@ class Core(unittest.TestCase):
         self.assertEqual([k[m]['counts']['模擬確認済み'] for m in ('rules','mixed','all')],[55,80,5])
         self.assertEqual([k[m]['ai_calls'] for m in ('rules','mixed','all')],[0,1,5])
         self.assertEqual(k['mixed']['counts']['結果不明'],10)
+        self.assertEqual(k['all']['counts']['未処理'],85)
     def test_models(self):
         for invalid in [{}, {'お問い合わせ概要':'subject','ご相談の詳細':'email'},dict(LABELS,unexpected='email'),None]:
             called=[]

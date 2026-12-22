@@ -99,13 +99,13 @@ def evaluate(rows, limit=100, decisions=0, mapping_fn=None, strategy='mixed', ti
     for route,i,rec in sorted(candidates,key=lambda a:(order[a[0]],a[1])):
         if strategy=='rules' and route=='ambiguous': rec.update(status='要確認',reason='入力欄が曖昧'); continue
         if attempted>=limit or time.monotonic()-start>=time_limit_s: rec.update(status='未処理',reason='処理枠または時間上限');continue
-        if route=='ambiguous' and mapping is not True:
+        if strategy=='mixed' and route=='ambiguous' and mapping is not True:
             if mapping is None and mapping_fn and calls<decisions:
                 calls+=1
                 try: mapping=validate_mapping(mapping_fn(list(LABELS)))
                 except Exception: mapping=False
             if mapping is not True: rec.update(status='要確認',reason='欄の判定ができない');continue
-        if strategy=='all' and route!='ambiguous':
+        if strategy=='all':
             if calls>=decisions or not mapping_fn: rec.update(status='未処理',reason='モデル呼び出し枠');continue
             calls+=1
             try: ok=validate_mapping(mapping_fn(list(LABELS)))
