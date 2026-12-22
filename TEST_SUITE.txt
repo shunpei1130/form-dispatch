@@ -1,0 +1,41 @@
+test_configuration_gates (test_delivery.Delivery.test_configuration_gates) ... ok
+test_live_campaign_requires_consent_and_does_not_retry (test_delivery.Delivery.test_live_campaign_requires_consent_and_does_not_retry) ... ok
+test_private_addresses_rejected_before_connect (test_delivery.Delivery.test_private_addresses_rejected_before_connect) ... ok
+test_receipt_and_redirect (test_delivery.Delivery.test_receipt_and_redirect) ... ok
+test_ai_off (test_dispatch.Core.test_ai_off) ... ok
+test_bad_workbook (test_dispatch.Core.test_bad_workbook) ... ok
+test_bound_and_order (test_dispatch.Core.test_bound_and_order) ... ok
+test_compare (test_dispatch.Core.test_compare) ... ok
+test_export_no_formula (test_dispatch.Core.test_export_no_formula) ... ok
+test_fixture (test_dispatch.Core.test_fixture) ... ok
+test_formula_input_rejected (test_dispatch.Core.test_formula_input_rejected) ... ok
+test_mock_receipt (test_dispatch.Core.test_mock_receipt) ... ok
+test_models (test_dispatch.Core.test_models) ... ok
+test_no_model_leak (test_dispatch.Core.test_no_model_leak) ... ok
+test_only_permission (test_dispatch.Core.test_only_permission) ... ok
+test_rows_limit (test_dispatch.Core.test_rows_limit) ... ok
+test_unknown (test_dispatch.Core.test_unknown) ... ok
+test_url (test_dispatch.Core.test_url) ... ok
+test_ai_not_configured (test_dispatch.HTTP.test_ai_not_configured) ... ok
+test_auth_and_csrf (test_dispatch.HTTP.test_auth_and_csrf) ... ok
+test_deployed_fail_closed (test_dispatch.HTTP.test_deployed_fail_closed) ... ok
+test_end_to_end (test_dispatch.HTTP.test_end_to_end) ... ok
+test_ui (test_dispatch.HTTP.test_ui) ... ok
+test_validation (test_dispatch.HTTP.test_validation) ... ok
+test_auth_environments (test_workspace.Work.test_auth_environments) ... ok
+test_concurrent_once_and_restart (test_workspace.Work.test_concurrent_once_and_restart) ... ok
+test_expiry_and_revocation (test_workspace.Work.test_expiry_and_revocation) ... ok
+test_hard_daily_quota (test_workspace.Work.test_hard_daily_quota) ... ok
+test_http_end_to_end (test_workspace.Work.test_http_end_to_end) ... ok
+test_invalid_model_fails_closed (test_workspace.Work.test_invalid_model_fails_closed) ... ok
+test_invalid_real_company_never_visited (test_workspace.Work.test_invalid_real_company_never_visited) ... ok
+test_model_scope_and_cache (test_workspace.Work.test_model_scope_and_cache) ... ok
+test_no_retry_indeterminate (test_workspace.Work.test_no_retry_indeterminate) ... ok
+test_permission_and_confirmation (test_workspace.Work.test_permission_and_confirmation) ... ok
+test_profile_snapshot (test_workspace.Work.test_profile_snapshot) ... ok
+test_tenant_isolation (test_workspace.Work.test_tenant_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.666s
+
+OK

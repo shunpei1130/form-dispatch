@@ -4,5 +4,11 @@
     "api/run.py": {
       "maxDuration": 30
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/workspace",
+      "destination": "/workspace.html"
+    }
+  ]
 }
